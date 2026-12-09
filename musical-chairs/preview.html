@@ -11,12 +11,12 @@
   </style>
 </head>
 <body>
-  <header class="topbar"><span>House of Restraints · Creator Experience</span><a href="../chroma-creator-experience/preview.html#hub">Return to the Master House</a></header>
+  <header class="topbar"><span>House of Restraints · Creator Experience</span><a href="../chroma-creator-experience/#hub">Go Back to the House</a></header>
   <main>
     <section class="scene active" id="intro"><div class="eyebrow">Tea at Thirteen O’Clock</div><h1>When the Music Stops…</h1><p class="lead">Three chairs. Two punishments. One secret.</p><div class="stage"><video id="introVideo" controls playsinline></video></div><p class="status" id="introStatus">Preparing the musical-chair film…</p><div class="actions"><button class="btn" id="choose" disabled>Choose Your Chair →</button><button class="btn" id="skip">Skip to the Choice</button></div></section>
     <section class="scene" id="choice"><div class="eyebrow">The Music Has Stopped</div><h1>Choose a Chair</h1><p class="lead">Red. Ivory. Blue. The House already knows which one you want.</p><div class="stage"><img src="assets/img/chairs-choice.webp" alt="Three haunted chairs: red, ivory and blue"></div><div class="actions"><button class="btn red" data-chair="red">Red Chair</button><button class="btn ivory" data-chair="ivory">Ivory Chair</button><button class="btn blue" data-chair="blue">Blue Chair</button></div></section>
     <section class="scene" id="outcome"><div class="eyebrow" id="outcomeEyebrow">The House Chose Back</div><h1 id="outcomeTitle">The Floor Was Hungry</h1><p class="lead" id="outcomeCopy"></p><div class="stage"><video id="outcomeVideo" controls playsinline></video><img id="outcomeImage" alt="" hidden></div><p class="status" id="outcomeStatus"></p><div class="actions"><button class="btn" id="tryAgain">Try Another Chair</button><button class="btn" id="claimKey" hidden>Claim the Ivory Key →</button></div></section>
-    <section class="scene" id="finale"><div class="eyebrow">The House Remembers</div><h1>You Chose Correctly.</h1><div class="result key"><div class="mark">♕</div><h2>The Ivory Chair Key</h2><p>The center chair was keeping this from everyone else. The key is now recorded in the Master House as proof that you survived this room.</p></div><div class="actions"><a class="btn" href="../chroma-creator-experience/preview.html#hub">Return to the Master House →</a></div></section>
+    <section class="scene" id="finale"><div class="eyebrow">The House Remembers</div><h1>You Chose Correctly.</h1><div class="result key"><div class="mark">♕</div><h2>The Ivory Chair Key</h2><p>The center chair was keeping this from everyone else. The key is now recorded in the Master House as proof that you survived this room.</p></div><div class="actions"><a class="btn" href="../chroma-creator-experience/#hub">Continue With Story →</a></div></section>
   </main>
   <script>
     const $=id=>document.getElementById(id),scenes=[...document.querySelectorAll('.scene')];
