@@ -1,0 +1,7 @@
+THE CHESHIRE PATCH | V4 — IN-GAME GIFT CLAIMS
+
+PRIVATE TEST: Open index.html from the extracted folder or the standalone V4 HTML in Chrome. Win the game, open the Gift Vault, and select the 13 original ZIP files using the private preview picker. The picker accepts the exact original file sizes and handles names such as 9(1).zip. The browser reads the files locally; nothing is uploaded. Click Claim gift to download a copy. Claim counts record download requests, not confirmed completion.
+
+PUBLIC HOSTING (not yet published): Use the existing GitHub repository XXXTigger/House-of-Restraint. The model files are too large for regular repository uploads. Create a GitHub Release with tag cheshire-patch-gifts and attach the original complete ZIPs named 1.zip through 13.zip (rename the complete 9–12 files if needed). Do not attach the earlier incomplete 9/10 files. The release asset URLs are preconfigured in reward-links.js. Publish the release and verify each URL before publishing the game. Upload the entire cheshire-patch folder into the existing website repository without replacing other chapters. Then open the game from the existing GitHub Pages site. The file picker is hidden for public players; claim buttons start the release downloads directly.
+
+The release assets are public if the repository/release is public; the game unlock is not secure access control. The original models and textures are unchanged and are not included in this game ZIP. Confirm redistribution terms before publication.

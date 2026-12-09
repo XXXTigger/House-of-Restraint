@@ -1,0 +1,1 @@
+Copy your 13 COMPLETE original pumpkin ZIPs into this folder, named 1.zip through 13.zip. Use the corrected versions of 9–12, not the older reference-only archives. Do not extract or recompress them. The game links to these files. For online hosting, edit reward-links.js to use the direct download URL of each hosted ZIP.

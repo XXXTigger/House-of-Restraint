@@ -1,0 +1,16 @@
+window.CHUNKED_MEDIA={
+  'assets/video/afoot.mp4':{prefix:'assets/chunks/afoot/',count:12,type:'video/mp4'},
+  'assets/video/grand-vidu-a.mp4':{prefix:'assets/chunks/grand-vidu-a/',count:5,type:'video/mp4'},
+  'assets/video/grand-vidu-b.mp4':{prefix:'assets/chunks/grand-vidu-b/',count:5,type:'video/mp4'},
+  'assets/video/grand-vidu-short.mp4':{prefix:'assets/chunks/grand-vidu-short/',count:5,type:'video/mp4'},
+  'assets/video/inside.mp4':{prefix:'assets/chunks/inside/',count:7,type:'video/mp4'},
+  'assets/video/intro.mp4':{prefix:'assets/chunks/intro/',count:9,type:'video/mp4'},
+  'assets/audio/pretty-alibi.mp3':{prefix:'assets/chunks/pretty-alibi/',count:15,type:'audio/mpeg'},
+  'assets/video/right-original.mp4':{prefix:'assets/chunks/right-original/',count:7,type:'video/mp4'},
+  'assets/video/right-vidu.mp4':{prefix:'assets/chunks/right-vidu/',count:3,type:'video/mp4'},
+  'assets/video/waiting.mp4':{prefix:'assets/chunks/waiting/',count:3,type:'video/mp4'},
+  'assets/video/waiting-pick.mp4':{prefix:'assets/chunks/waiting-pick/',count:7,type:'video/mp4'},
+  'assets/video/wrong-darling.mp4':{prefix:'assets/chunks/wrong-darling/',count:7,type:'video/mp4'},
+  'assets/video/wrong-original.mp4':{prefix:'assets/chunks/wrong-original/',count:7,type:'video/mp4'},
+  'assets/video/wrong-vidu.mp4':{prefix:'assets/chunks/wrong-vidu/',count:3,type:'video/mp4'}
+};
