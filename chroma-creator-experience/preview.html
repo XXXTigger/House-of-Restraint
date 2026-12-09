@@ -175,12 +175,12 @@
     $('go-back').addEventListener('click',()=>{const id=sceneTrail.pop()||'hub';go(id,false)});
     document.addEventListener('click',e=>{const goButton=e.target.closest('[data-go]');if(goButton&&!goButton.disabled)go(goButton.dataset.go);const dl=e.target.closest('[data-model]');if(dl){if(!experienceComplete()){e.preventDefault();toast('All downloads unlock together after the complete story.');return}if(!state.claims.includes(dl.dataset.model))state.claims.push(dl.dataset.model);save();track('chroma_model_'+dl.dataset.model)}});
     const carFilm=$('car-ride-film');
-    function finishCar(){clearDoorTimer();carFilm.pause();$('approach').classList.remove('car-playing');$('skip-car').hidden=true;go('opening');try{carFilm.currentTime=0}catch(e){}}
-    async function beginCar(){if($('approach').classList.contains('car-playing'))return;$('approach').classList.add('car-playing');$('skip-car').hidden=false;await hydrate(carFilm);try{carFilm.currentTime=0}catch(e){}carFilm.play().catch(finishCar);doorTimer=setTimeout(finishCar,70000)}
+    function finishCar(){clearDoorTimer();carFilm.pause();$('approach').classList.remove('car-playing');$('skip-car').hidden=true;sceneTrail.length=0;go('opening',false);try{carFilm.currentTime=0}catch(e){}}
+    async function beginCar(){if($('approach').classList.contains('car-playing')||carFilm.dataset.loading)return;go('approach',false);$('go-back').hidden=true;$('continue-experience').disabled=true;$('start-fresh').disabled=true;$('saved-progress').textContent='Preparing the drive to the House…';await hydrate(carFilm);if(!carFilm.dataset.ready){$('saved-progress').textContent='The drive could not load. Refresh and try again.';$('continue-experience').disabled=false;$('start-fresh').disabled=false;return}carFilm.classList.add('ready');$('approach').classList.add('car-playing');$('skip-car').hidden=false;$('continue-experience').disabled=false;$('start-fresh').disabled=false;$('saved-progress').textContent='Your progress is saved automatically.';try{carFilm.currentTime=0}catch(e){}carFilm.play().catch(finishCar);doorTimer=setTimeout(finishCar,70000)}
     $('continue-experience').addEventListener('click',()=>{if(completedCount()===0){beginCar();return}const target=state.lastScene&&$(state.lastScene)?state.lastScene:'hub';go(target)});
     $('start-fresh').addEventListener('click',()=>{try{[KEY,'hor-preview-musical-chairs','hor-preview-rabbit','cheshire-patch-preview-reward-v1'].forEach(k=>localStorage.removeItem(k))}catch(e){}state=fresh();save();sceneTrail.length=0;beginCar()});
     const openingFilm=$('opening-door-film'),closingFilm=$('closing-door-film');
-    [openingFilm,closingFilm].forEach(v=>v.addEventListener('loadeddata',()=>v.classList.add('ready')));
+    [carFilm,openingFilm,closingFilm].forEach(v=>v.addEventListener('loadeddata',()=>v.classList.add('ready')));
     let doorTimer;
     function clearDoorTimer(){clearTimeout(doorTimer)}
     function finishEntrance(){clearDoorTimer();openingFilm.pause();$('opening').classList.remove('door-playing');$('skip-opening').hidden=true;go('hub');try{openingFilm.currentTime=0}catch(e){}}
