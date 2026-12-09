@@ -1,0 +1,16 @@
+{
+  "original_name": "Carousel Boots.zip",
+  "size_bytes": 12615652,
+  "sha256": "889a65c95b9580a03bf91e6b6c87f6133459b74242baa28e5a824b95f02f94d0",
+  "part_count": 2,
+  "parts": [
+    {
+      "name": "part-000",
+      "size_bytes": 8388608
+    },
+    {
+      "name": "part-001",
+      "size_bytes": 4227044
+    }
+  ]
+}
