@@ -126,7 +126,7 @@
       <h3>Chapter III · Current Gifts</h3><div class="gift-grid" id="current-record"></div>
       <hr class="divider"><h3>Previously Released</h3><div class="archive-grid" id="previous-record"></div>
       <hr class="divider"><h3>Alice Character Wearables · Ready to Download</h3><p class="hint">The four updated Sims 4 packages are available individually below.</p><div class="archive-grid" id="future-record"></div>
-      <hr class="divider"><h3>VIP Event Exclusive</h3><p class="hint" id="vip-invite-note">VIP participants receive a private redemption link after submitting their creation.</p><div class="archive-grid" id="vip-record"></div>
+      <hr class="divider"><h3>VIP Event Reward · Public Release</h3><p class="hint" id="vip-invite-note">Originally a VIP Event exclusive, the Carousel Boots are now available to everyone. No invitation required.</p><div class="archive-grid" id="vip-record"></div>
       <div class="actions"><button class="btn" data-go="hub">Return to the Carousel</button><a class="btn secondary" href="../index.html">Return to Chapter Index</a></div>
     </section>
   </main>
@@ -213,38 +213,15 @@
       $('current-record').replaceChildren(...unlockedNow.map(g=>giftCard(g,true,state.claims.includes(g.id)?'Claimed in this browser':'Unlocked')),...[...CHESHIRE,...RABBIT].filter(g=>!unlockedNow.includes(g)).map(g=>giftCard(g,false)));
       $('previous-record').replaceChildren(...PREVIOUS.map(x=>recordCard(x[0],x[1],'Previously released')));
       $('future-record').replaceChildren(...ALICE_RELEASES.map(releaseCard));
-      const canDownload=vipDownloadReady||Boolean(state.vipToken);
-      const status=state.vipClaimed?'Claimed in this browser':canDownload?'VIP invitation verified · ready to claim':vipInviteValid?'VIP invitation verified · confirmation available':'Complete the VIP Event to receive this gift.';
-      const vipCard=recordCard('Carousel Boots','carousel-boots.webp',status,'vip'+(state.vipClaimed?' claimed':''));
-      if(canDownload){
-        const button=document.createElement('button');
-        button.className='btn secondary';
-        button.textContent=state.vipClaimed?'Download Again ↓':'Download Your Carousel Boots ↓';
-        button.addEventListener('click',()=>downloadVipBoots(button));
-        vipCard.append(button);
-      }
-      if(vipInviteValid&&!state.vipClaimed){
-        const already=document.createElement('button');
-        already.className='btn secondary';
-        already.textContent='Already Received from PastelTigger? Mark Claimed';
-        already.addEventListener('click',()=>{
-          state.vipClaimed=true;
-          save();
-          trackOnce('vip_carousel_boots_claimed','VIP Carousel Boots claimed');
-          renderRecords();
-        });
-        vipCard.append(already);
-      }
+      const vipCard=recordCard('Carousel Boots','carousel-boots.webp','Previously VIP Exclusive · Now Available to Everyone','vip'+(state.vipClaimed?' claimed':''));
+      const link=document.createElement('a');
+      link.className='btn secondary';
+      link.href='assets/%5BPP%5D%20Simblreen%202026_Carasole%20Thiigh%20High%20Boots.package';
+      link.download='[PP] Simblreen 2026_Carasole Thiigh High Boots.package';
+      link.textContent='Download Your Carousel Boots ↓';
+      vipCard.append(link);
       $('vip-record').replaceChildren(vipCard);
-      $('vip-invite-note').textContent=state.vipClaimed
-        ?'Your VIP Carousel Boots are marked CLAIMED in this browser. The House remembers.'
-        :vipDownloadReady||state.vipToken
-          ?'Your private VIP invitation is verified! Download your Carousel Boots below, or confirm if PastelTigger already sent them to you.'
-          :vipInviteValid
-            ?'Your VIP invitation is verified. If PastelTigger already sent the boots to you, mark them claimed below.'
-          :vipInviteInvalid
-            ?'This VIP invitation could not be verified. Please ask PastelTigger for a fresh redemption link.'
-            :'VIP participants receive a private redemption link after submitting their creation.';
+      $('vip-invite-note').textContent='Originally a VIP Event exclusive, the Carousel Boots are now available to everyone. No invitation required.';
     }
     async function downloadVipBoots(button){
       const token=state.vipToken;
